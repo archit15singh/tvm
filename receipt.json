@@ -1,0 +1,152 @@
+{
+  "base": "cfe3d98b48ac710d593b4dc2198a4a6fb9ce69da",
+  "candidate": "8978e9aea89708bf79a07998dd990cb5e880c92b",
+  "contract_sha256": "575f7ceb1ddc7de13deed3b697ca0644da905698bb98b95963f20f0d336e169d",
+  "regression_paths": [
+    "tests/python/relax/test_frontend_from_exported_program.py"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py::test_unfold 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "Unsupported function types",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "7fba328273f4540f6a499534e3cdd408ff74d9366dd858a8b8b9da2f290e535a",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "4 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "2878e29610d21cee59c21d189b728de6c3dd9ba002f8cf6269f8434ae8a5152e",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Export Tensor.unfold and run on LLVM",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "LLVM ready",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "39dd6ed184ce73ce71b576578b244eba35aac67146a492f4371c6aa6d18ebbd2",
+        "passed": true,
+        "name": "Verify local TVM import, PyTorch 2.10 and LLVM",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\ntest -d \"$TVM_NATIVE_LIBS\"\nexport TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\"\npython -c 'import tvm,torch,pathlib; from tvm_tirx.testing import env; assert env.has_llvm() and torch.__version__.startswith(\"2.10.0\"); assert pathlib.Path(tvm.__file__).resolve()==pathlib.Path(\"python/tvm/__init__.py\").resolve(); print(\"LLVM ready\")' "
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "LLVM ready",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "c4aa0c2e871bda3ae89870ae739aceb7be168308127b5897fc0b117fbc2807fd",
+        "passed": true,
+        "name": "Verify local TVM import, PyTorch 2.10 and LLVM",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\ntest -d \"$TVM_NATIVE_LIBS\"\nexport TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\"\npython -c 'import tvm,torch,pathlib; from tvm_tirx.testing import env; assert env.has_llvm() and torch.__version__.startswith(\"2.10.0\"); assert pathlib.Path(tvm.__file__).resolve()==pathlib.Path(\"python/tvm/__init__.py\").resolve(); print(\"LLVM ready\")' "
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "478fe8ca6a4cdb0ab2e3153c76419c0651f9b7fe94f1e1ac37e4db101c42f04a",
+          "passed": true,
+          "name": "Select an existing axis",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py::test_select 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "c996bce7baa25ab9c96b325c99575d9ca32c013ec057a6092a04a20db587eed6",
+          "passed": true,
+          "name": "Reshape an empty tensor",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py::test_reshape_zero_sized_dim 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "478fe8ca6a4cdb0ab2e3153c76419c0651f9b7fe94f1e1ac37e4db101c42f04a",
+          "passed": true,
+          "name": "Select an existing axis",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py::test_select 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "c996bce7baa25ab9c96b325c99575d9ca32c013ec057a6092a04a20db587eed6",
+          "passed": true,
+          "name": "Reshape an empty tensor",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py::test_reshape_zero_sized_dim 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "279 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "80b94b2034dcfddac52fc02f6af0d32e1b23941e8b249c2f53c0c914100756d4",
+      "passed": true,
+      "name": "ExportedProgram suite excluding two baseline failures",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$TVM_NATIVE_LIBS\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_frontend_from_exported_program.py -k \"not test_extended_unary_ops and not test_logaddexp\" 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+      ]
+    },
+    "exclusions": {
+      "failure": "Invalid windows are rejected by PyTorch before export. The converter accepts exported graphs."
+    }
+  },
+  "verdict": "verified"
+}

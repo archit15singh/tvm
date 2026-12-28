@@ -1,0 +1,20 @@
+PyTorch 2.10.0 base
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_extended_unary_ops
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_logaddexp
+================= 2 failed, 275 passed, 439 warnings in 40.17s =================
+PyTorch 2.10.0 candidate
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_extended_unary_ops
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_logaddexp
+================= 2 failed, 279 passed, 443 warnings in 41.22s =================
+PyTorch 2.16.0 base
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_extended_unary_ops
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_logaddexp
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_softshrink
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_norm
+================= 4 failed, 273 passed, 12 warnings in 40.42s ==================
+PyTorch 2.16.0 candidate
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_extended_unary_ops
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_logaddexp
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_softshrink
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_norm
+================= 4 failed, 277 passed, 12 warnings in 39.89s ==================

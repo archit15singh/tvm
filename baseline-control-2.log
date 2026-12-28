@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collected 1 item
+
+tests/python/relax/test_frontend_from_exported_program.py .              [100%]
+
+=============================== warnings summary ===============================
+tests/python/relax/test_frontend_from_exported_program.py::test_reshape_zero_sized_dim
+tests/python/relax/test_frontend_from_exported_program.py::test_reshape_zero_sized_dim
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+    return cls.__new__(cls, *args)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 2 warnings in 0.61s =========================

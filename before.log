@@ -1,0 +1,167 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collected 4 items
+
+tests/python/relax/test_frontend_from_exported_program.py FFFF           [100%]
+
+=================================== FAILURES ===================================
+________________________ test_unfold[shape0--1-320-160] ________________________
+tests/python/relax/test_frontend_from_exported_program.py:7078: in test_unfold
+    verify_model_numerically(Unfold(), (x,))
+tests/python/relax/test_frontend_from_exported_program.py:73: in verify_model_numerically
+    mod = from_exported_program(exported_program)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm/relax/frontend/torch/exported_program_translator.py:2455: in from_exported_program
+    return ExportedProgramImporter().from_exported_program(
+python/tvm/relax/frontend/torch/exported_program_translator.py:2276: in from_exported_program
+    self._check_unsupported_func_type(nodes)
+python/tvm/relax/frontend/torch/base_fx_graph_translator.py:325: in _check_unsupported_func_type
+    assert not missing_func_types, f"Unsupported function types {missing_func_types}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Unsupported function types ['unfold.default']
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:meta_utils.py:271 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:1935 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:5236 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:7269 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:symbolic_shapes.py:7269 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:graph_capture.py:318 
+DEBUG    torch.__trace:graph_capture.py:336 
+DEBUG    torch.__trace:utils.py:2029
+__________________________ test_unfold[shape1-0-2-3] ___________________________
+tests/python/relax/test_frontend_from_exported_program.py:7078: in test_unfold
+    verify_model_numerically(Unfold(), (x,))
+tests/python/relax/test_frontend_from_exported_program.py:73: in verify_model_numerically
+    mod = from_exported_program(exported_program)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm/relax/frontend/torch/exported_program_translator.py:2455: in from_exported_program
+    return ExportedProgramImporter().from_exported_program(
+python/tvm/relax/frontend/torch/exported_program_translator.py:2276: in from_exported_program
+    self._check_unsupported_func_type(nodes)
+python/tvm/relax/frontend/torch/base_fx_graph_translator.py:325: in _check_unsupported_func_type
+    assert not missing_func_types, f"Unsupported function types {missing_func_types}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Unsupported function types ['unfold.default']
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:meta_utils.py:271 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:1935 
+DEBUG    torch.__trace:symbolic_shapes.py:5236 
+DEBUG    torch.__trace:symbolic_shapes.py:7269 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:graph_capture.py:318 
+DEBUG    torch.__trace:graph_capture.py:336 
+DEBUG    torch.__trace:utils.py:2029
+__________________________ test_unfold[shape2-0-0-1] ___________________________
+tests/python/relax/test_frontend_from_exported_program.py:7078: in test_unfold
+    verify_model_numerically(Unfold(), (x,))
+tests/python/relax/test_frontend_from_exported_program.py:73: in verify_model_numerically
+    mod = from_exported_program(exported_program)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm/relax/frontend/torch/exported_program_translator.py:2455: in from_exported_program
+    return ExportedProgramImporter().from_exported_program(
+python/tvm/relax/frontend/torch/exported_program_translator.py:2276: in from_exported_program
+    self._check_unsupported_func_type(nodes)
+python/tvm/relax/frontend/torch/base_fx_graph_translator.py:325: in _check_unsupported_func_type
+    assert not missing_func_types, f"Unsupported function types {missing_func_types}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Unsupported function types ['unfold.default']
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:meta_utils.py:271 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:1935 
+DEBUG    torch.__trace:symbolic_shapes.py:5236 
+DEBUG    torch.__trace:symbolic_shapes.py:7269 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:graph_capture.py:318 
+DEBUG    torch.__trace:graph_capture.py:336 
+DEBUG    torch.__trace:utils.py:2029
+__________________________ test_unfold[shape3--1-1-1] __________________________
+tests/python/relax/test_frontend_from_exported_program.py:7078: in test_unfold
+    verify_model_numerically(Unfold(), (x,))
+tests/python/relax/test_frontend_from_exported_program.py:73: in verify_model_numerically
+    mod = from_exported_program(exported_program)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm/relax/frontend/torch/exported_program_translator.py:2455: in from_exported_program
+    return ExportedProgramImporter().from_exported_program(
+python/tvm/relax/frontend/torch/exported_program_translator.py:2276: in from_exported_program
+    self._check_unsupported_func_type(nodes)
+python/tvm/relax/frontend/torch/base_fx_graph_translator.py:325: in _check_unsupported_func_type
+    assert not missing_func_types, f"Unsupported function types {missing_func_types}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Unsupported function types ['unfold.default']
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:meta_utils.py:271 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:490 
+DEBUG    torch.__trace:meta_utils.py:1935 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:utils.py:2029 
+DEBUG    torch.__trace:graph_capture.py:318 
+DEBUG    torch.__trace:graph_capture.py:336 
+DEBUG    torch.__trace:utils.py:2029
+=============================== warnings summary ===============================
+tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape0--1-320-160]
+tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape1-0-2-3]
+tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape2-0-0-1]
+tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape3--1-1-1]
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+    return cls.__new__(cls, *args)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape0--1-320-160]
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape1-0-2-3]
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape2-0-0-1]
+FAILED tests/python/relax/test_frontend_from_exported_program.py::test_unfold[shape3--1-1-1]
+======================== 4 failed, 4 warnings in 1.05s =========================

@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collected 281 items / 2 deselected / 279 selected
+
+tests/python/relax/test_frontend_from_exported_program.py .............. [  5%]
+........................................................................ [ 30%]
+........................................................................ [ 56%]
+........................................................................ [ 82%]
+.................................................                        [100%]
+
+=============================== warnings summary ===============================
+tests/python/relax/test_frontend_from_exported_program.py: 413 warnings
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+    return cls.__new__(cls, *args)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_lstm
+tests/python/relax/test_frontend_from_exported_program.py::test_lstm
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.lstm._flat_weights[0], self.lstm._flat_weights[1], self.lstm._flat_weights[2], self.lstm._flat_weights[3] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_lstm
+tests/python/relax/test_frontend_from_exported_program.py::test_lstm
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.lstm._flat_weights[0], self.lstm._flat_weights[1], self.lstm._flat_weights[2], self.lstm._flat_weights[3], self.lstm._flat_weights[4], self.lstm._flat_weights[5], self.lstm._flat_weights[6], self.lstm._flat_weights[7] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_gru
+tests/python/relax/test_frontend_from_exported_program.py::test_gru
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.gru._flat_weights[0], self.gru._flat_weights[1], self.gru._flat_weights[2], self.gru._flat_weights[3] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_gru
+tests/python/relax/test_frontend_from_exported_program.py::test_gru
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.gru._flat_weights[0], self.gru._flat_weights[1], self.gru._flat_weights[2], self.gru._flat_weights[3], self.gru._flat_weights[4], self.gru._flat_weights[5], self.gru._flat_weights[6], self.gru._flat_weights[7] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_rnn_tanh
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.rnn._flat_weights[0], self.rnn._flat_weights[1], self.rnn._flat_weights[2], self.rnn._flat_weights[3] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_rnn_tanh
+  /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:148: UserWarning: The tensor attributes self.rnn._flat_weights[0], self.rnn._flat_weights[1], self.rnn._flat_weights[2], self.rnn._flat_weights[3], self.rnn._flat_weights[4], self.rnn._flat_weights[5], self.rnn._flat_weights[6], self.rnn._flat_weights[7] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+    next(self.gen)
+
+tests/python/relax/test_frontend_from_exported_program.py::test_from_exported_program_sparse_csr_buffer
+  TEMP UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at HOME
+    csr_tensor = torch.sparse_csr_tensor(
+
+tests/python/relax/test_frontend_from_exported_program.py::test_assert_async[True-True]
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_basic
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_shape_predicate
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_shape_equality_predicate
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_shape_inequality_predicate
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_tuple_output
+tests/python/relax/test_frontend_from_exported_program.py::test_cond_nested
+  SITE/torch/_higher_order_ops/cond.py:221: UserWarning: You are calling torch.compile inside torch.export region. To capture an useful graph, we will implicitly switch to torch.compile(backend=eager)
+    return torch.compile(_cond_op_wrapper, backend=backend, fullgraph=True)(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 279 passed, 2 deselected, 431 warnings in 36.62s ===============
