@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collected 1 item
+
+tests/python/relax/test_kill_after_last_use.py F                         [100%]
+
+=================================== FAILURES ===================================
+___________________ test_reapply_with_repeated_tuple_access ____________________
+tests/python/relax/test_kill_after_last_use.py:233: in test_reapply_with_repeated_tuple_access
+    result = vm["main"](tvm_tirx.runtime.tensor(x))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm_ffi/cython/function.pxi:1038: in tvm_ffi.core.Function.__call__
+    ???
+E   TypeError: Mismatched type on argument #0 when calling:
+E     `tir_exp(second: Tensor([T.int64(2)], float32), compute: Tensor([T.int64(2)], float32))`,
+E     expected Tensor
+----------------------------- Captured stderr call -----------------------------
+=========================== short test summary info ============================
+FAILED tests/python/relax/test_kill_after_last_use.py::test_reapply_with_repeated_tuple_access
+============================== 1 failed in 0.11s ===============================

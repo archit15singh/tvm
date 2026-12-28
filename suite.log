@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collected 139 items / 4 deselected / 135 selected
+
+tests/python/relax/test_kill_after_last_use.py .......                   [  5%]
+tests/python/relax/test_transform_canonicalize_bindings.py ....x........ [ 14%]
+..........................                                               [ 34%]
+tests/python/relax/test_transform_cse.py ....................            [ 48%]
+tests/python/relax/test_transform_static_plan_block_memory.py .......... [ 56%]
+......................                                                   [ 72%]
+tests/python/relax/test_vm_build.py .................................... [ 99%]
+.                                                                        [100%]
+
+================ 134 passed, 4 deselected, 1 xfailed in 15.78s =================

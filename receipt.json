@@ -1,0 +1,152 @@
+{
+  "base": "cfe3d98b48ac710d593b4dc2198a4a6fb9ce69da",
+  "candidate": "2299b5cb4479dedd69290c5cc89444214b58d7c5",
+  "contract_sha256": "920fbea353c56de7f3eb556934d4c55655ee78adff57b49f2c3770a1eeb56456",
+  "regression_paths": [
+    "tests/python/relax/test_kill_after_last_use.py"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_reapply_with_repeated_tuple_access 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "expected Tensor",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "9ba62fee2cf078d035667cc1ea47fe9fe680542709f374538b56ab1b37274367",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "1 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "59fbf57bd0722cd81d8b788ff96f8e8e7fd62a362d138d84bb7188a314c3c127",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Repeated tuple read on LLVM VM",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "LLVM ready",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "8d6d0d4453bc1c9e8928218c5aade7ffae1cb068f9cad00b74414cee5e7e013c",
+        "passed": true,
+        "name": "Build TVM against apache-tvm-tirx 0.1.0",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\ntirx=$(git rev-parse HEAD:3rdparty/tvm-tirx)\ngit -C \"$TIRX_SOURCE\" archive \"$tirx\" 3rdparty/compiler-rt | tar -x -C 3rdparty/tvm-tirx\ncmake -S . -B build -G Ninja -DTVM_USE_INSTALLED_TIRX=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=\"-O0 -DNDEBUG\" -DPython_EXECUTABLE=\"$(command -v python)\" >configure.log 2>&1 || { tail -25 configure.log; exit 1; }\ncmake --build build --parallel 6 >compile.log 2>&1 || { tail -25 compile.log; exit 1; }\npython -c 'import tvm, tvm_tirx; from tvm_tirx.testing import env; assert env.has_llvm(); print(\"LLVM ready\")' \nif [[ -n \"${TVM_DIAGNOSTICS:-}\" ]]; then\n  out=\"$TVM_DIAGNOSTICS/$(git rev-parse HEAD)\"\n  rc=0\n  python -m pytest -q tests/python/relax/test_vm_build.py -k 'test_vm_emit_te_constant_param_gpu or test_vm_to_device or test_relax_module_with_multiple_targets or test_multi_systemlib' > \"$out.platform\" 2>&1 || rc=$?\n  echo \"$rc\" > \"$out.exit\"\nfi\n"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "LLVM ready",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "d4b411ced736c266c9aa4c764cd79b0b237d59c962cacea1c19c3ec76ea956f0",
+        "passed": true,
+        "name": "Build TVM against apache-tvm-tirx 0.1.0",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\ntirx=$(git rev-parse HEAD:3rdparty/tvm-tirx)\ngit -C \"$TIRX_SOURCE\" archive \"$tirx\" 3rdparty/compiler-rt | tar -x -C 3rdparty/tvm-tirx\ncmake -S . -B build -G Ninja -DTVM_USE_INSTALLED_TIRX=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=\"-O0 -DNDEBUG\" -DPython_EXECUTABLE=\"$(command -v python)\" >configure.log 2>&1 || { tail -25 configure.log; exit 1; }\ncmake --build build --parallel 6 >compile.log 2>&1 || { tail -25 compile.log; exit 1; }\npython -c 'import tvm, tvm_tirx; from tvm_tirx.testing import env; assert env.has_llvm(); print(\"LLVM ready\")' \nif [[ -n \"${TVM_DIAGNOSTICS:-}\" ]]; then\n  out=\"$TVM_DIAGNOSTICS/$(git rev-parse HEAD)\"\n  rc=0\n  python -m pytest -q tests/python/relax/test_vm_build.py -k 'test_vm_emit_te_constant_param_gpu or test_vm_to_device or test_relax_module_with_multiple_targets or test_multi_systemlib' > \"$out.platform\" 2>&1 || rc=$?\n  echo \"$rc\" > \"$out.exit\"\nfi\n"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "ca56c264a5ab298f5c0f53d8fd34fe6f385247a0a2caa83197a9855012f4bcbb",
+          "passed": true,
+          "name": "Basic storage and tensor release",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_basic 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "5dfaa733d07293dac6575584ce337c0f0605ad9ec5c9c5f1a4a368b54f69dcde",
+          "passed": true,
+          "name": "Reapply after default pipeline",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_reapply_after_default_pipeline_builds_successfully 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "ca56c264a5ab298f5c0f53d8fd34fe6f385247a0a2caa83197a9855012f4bcbb",
+          "passed": true,
+          "name": "Basic storage and tensor release",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_basic 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "5dfaa733d07293dac6575584ce337c0f0605ad9ec5c9c5f1a4a368b54f69dcde",
+          "passed": true,
+          "name": "Reapply after default pipeline",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_reapply_after_default_pipeline_builds_successfully 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "134 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "d3c9c6b8d37b475275ef4bed5c648b186e156160e5e92124d402479031a8d971",
+      "passed": true,
+      "name": "Five Relax files excluding three CUDA cases and GNU linker test",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/{test_kill_after_last_use,test_transform_canonicalize_bindings,test_transform_cse,test_transform_static_plan_block_memory,test_vm_build}.py -k \"not test_vm_emit_te_constant_param_gpu and not test_vm_to_device and not test_relax_module_with_multiple_targets and not test_multi_systemlib\" 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+      ]
+    },
+    "exclusions": {
+      "failure": "No new invalid-input path. The regression exercises a valid program that failed at runtime."
+    }
+  },
+  "verdict": "verified"
+}

@@ -1,0 +1,71 @@
+{
+  "base": "cfe3d98b48ac710d593b4dc2198a4a6fb9ce69da",
+  "candidate": "2299b5cb4479dedd69290c5cc89444214b58d7c5",
+  "allowed_paths": [
+    "src/relax/transform/kill_after_last_use.cc",
+    "tests/python/relax/test_kill_after_last_use.py"
+  ],
+  "regression_paths": [
+    "tests/python/relax/test_kill_after_last_use.py"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_reapply_with_repeated_tuple_access 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+  ],
+  "timeout_seconds": 900,
+  "before": {
+    "exit": 1,
+    "contains": "expected Tensor"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "1 passed"
+  },
+  "readiness": {
+    "live_entrypoint": "Repeated tuple read on LLVM VM",
+    "setup": {
+      "name": "Build TVM against apache-tvm-tirx 0.1.0",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\ntirx=$(git rev-parse HEAD:3rdparty/tvm-tirx)\ngit -C \"$TIRX_SOURCE\" archive \"$tirx\" 3rdparty/compiler-rt | tar -x -C 3rdparty/tvm-tirx\ncmake -S . -B build -G Ninja -DTVM_USE_INSTALLED_TIRX=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=\"-O0 -DNDEBUG\" -DPython_EXECUTABLE=\"$(command -v python)\" >configure.log 2>&1 || { tail -25 configure.log; exit 1; }\ncmake --build build --parallel 6 >compile.log 2>&1 || { tail -25 compile.log; exit 1; }\npython -c 'import tvm, tvm_tirx; from tvm_tirx.testing import env; assert env.has_llvm(); print(\"LLVM ready\")' \nif [[ -n \"${TVM_DIAGNOSTICS:-}\" ]]; then\n  out=\"$TVM_DIAGNOSTICS/$(git rev-parse HEAD)\"\n  rc=0\n  python -m pytest -q tests/python/relax/test_vm_build.py -k 'test_vm_emit_te_constant_param_gpu or test_vm_to_device or test_relax_module_with_multiple_targets or test_multi_systemlib' > \"$out.platform\" 2>&1 || rc=$?\n  echo \"$rc\" > \"$out.exit\"\nfi\n"
+      ],
+      "contains": "LLVM ready"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Basic storage and tensor release",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_basic 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+        ],
+        "contains": "1 passed"
+      },
+      {
+        "kind": "boundary",
+        "name": "Reapply after default pipeline",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/test_kill_after_last_use.py::test_reapply_after_default_pipeline_builds_successfully 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+        ],
+        "contains": "1 passed"
+      }
+    ],
+    "suite": {
+      "name": "Five Relax files excluding three CUDA cases and GNU linker test",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD/python\" TVM_LIBRARY_PATH=\"$PWD/build/lib\" PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q --tb=short tests/python/relax/{test_kill_after_last_use,test_transform_canonicalize_bindings,test_transform_cse,test_transform_static_plan_block_memory,test_vm_build}.py -k \"not test_vm_emit_te_constant_param_gpu and not test_vm_to_device and not test_relax_module_with_multiple_targets and not test_multi_systemlib\" 2>&1 | sed -E '/^rootdir:|^cachedir:|^\\[.*Warning: Cannot parse target features/d;s@/Users/[^/ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g'"
+      ],
+      "contains": "134 passed"
+    },
+    "exclusions": {
+      "failure": "No new invalid-input path. The regression exercises a valid program that failed at runtime."
+    }
+  }
+}
